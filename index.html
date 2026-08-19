@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing de Vaga — Emana&Co</title>
+<meta name="description" content="Formulário de abertura de vaga — Emana&Co Recrutamento e Seleção">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+--borgonha:#4A1820;
+--borgonha-cl:#6B2B34;
+--bronze:#A87A48;
+--bronze-cl:#C99962;
+--creme:#F2E6D3;
+--creme-lt:#FBF6EC;
+--fundo:#FDFBF7;
+--texto:#2B2320;
+--texto-sec:#6A5D56;
+--linha:#E3D8C8;
+--erro:#A33227;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+background:var(--fundo);color:var(--texto);
+font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+.topo{background:var(--borgonha);color:var(--creme);padding:34px 24px 30px}
+.topo-in{max-width:820px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+.marca-orb{width:31px;height:31px;border-radius:50%;border:1px solid var(--bronze-cl);color:var(--creme);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:17px;line-height:1;padding-bottom:2px}
+.marca-nome{font-family:'Instrument Serif',Georgia,serif;font-size:23px;color:var(--creme);letter-spacing:.01em}
+.marca-nome em{font-style:normal;font-size:13px;color:var(--bronze-cl);vertical-align:super;margin-left:1px}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-cl);font-weight:500;margin-bottom:8px}
+.topo h1{font-family:'Instrument Serif',Georgia,serif;font-size:38px;font-weight:400;line-height:1.1;letter-spacing:.01em}
+.topo p{margin-top:12px;font-size:15px;color:#E4D3BD;max-width:560px}
+.barra{position:sticky;top:0;z-index:20;background:rgba(253,251,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.barra-in{max-width:820px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:14px}
+.trilho{flex:1;height:5px;background:var(--linha);border-radius:99px;overflow:hidden}
+.preenchido{height:100%;width:0;background:var(--bronze);border-radius:99px;transition:width .35s ease}
+.barra span{font-size:12px;color:var(--texto-sec);white-space:nowrap;letter-spacing:.02em}
+.barra b{color:var(--borgonha);font-weight:500}
+main{max-width:820px;margin:0 auto;padding:34px 24px 80px}
+.aviso{
+background:var(--creme-lt);border:1px solid var(--linha);border-left:3px solid var(--bronze);
+border-radius:10px;padding:16px 18px;font-size:14px;color:var(--texto-sec);margin-bottom:34px;
+}
+.aviso b{color:var(--borgonha);font-weight:500}
+section{margin-bottom:38px}
+.sec-cab{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--linha);margin-bottom:22px}
+.sec-num{font-family:'Instrument Serif',Georgia,serif;font-size:26px;color:var(--bronze);line-height:1}
+.sec-cab h2{font-family:'Instrument Serif',Georgia,serif;font-size:25px;font-weight:400;color:var(--borgonha);line-height:1.2}
+.campo{margin-bottom:20px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tripla{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+label{display:block;font-size:13px;font-weight:500;color:var(--borgonha);margin-bottom:6px;letter-spacing:.01em}
+label .req{color:var(--bronze);margin-left:2px}
+.dica{font-size:12.5px;color:var(--texto-sec);margin-bottom:8px;font-weight:400;line-height:1.45}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+width:100%;font-family:inherit;font-size:15px;color:var(--texto);
+background:#fff;border:1px solid var(--linha);border-radius:9px;padding:11px 13px;
+transition:border-color .15s,box-shadow .15s;
+}
+textarea{min-height:92px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(168,122,72,.14)}
+input.invalido,select.invalido,textarea.invalido{border-color:var(--erro);box-shadow:0 0 0 3px rgba(163,50,39,.1)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{
+display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;
+background:#fff;border:1px solid var(--linha);border-radius:99px;padding:8px 15px;
+font-size:14px;font-weight:400;color:var(--texto);transition:all .15s;
+}
+.opcoes label:hover{border-color:var(--bronze-cl)}
+.opcoes input{accent-color:var(--borgonha);margin:0}
+.opcoes label:has(input:checked){background:var(--creme-lt);border-color:var(--bronze);color:var(--borgonha);font-weight:500}
+.lgpd{
+background:var(--creme-lt);border:1px solid var(--linha);border-radius:12px;padding:18px 20px;margin-top:8px;
+}
+.lgpd label{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;font-weight:400;color:var(--texto-sec);cursor:pointer;line-height:1.5}
+.lgpd input{margin-top:3px;accent-color:var(--borgonha);flex-shrink:0;width:16px;height:16px}
+.rodape-form{margin-top:34px;padding-top:26px;border-top:1px solid var(--linha)}
+button{
+font-family:inherit;font-size:15px;font-weight:500;letter-spacing:.02em;
+background:var(--borgonha);color:var(--creme);border:none;border-radius:99px;
+padding:15px 40px;cursor:pointer;transition:background .18s,transform .1s;
+}
+button:hover{background:var(--borgonha-cl)}
+button:active{transform:translateY(1px)}
+.nota-envio{font-size:12.5px;color:var(--texto-sec);margin-top:14px}
+.erro-msg{display:none;color:var(--erro);font-size:13.5px;margin-bottom:14px;font-weight:500}
+.erro-msg.ver{display:block}
+footer{border-top:1px solid var(--linha);padding:22px 24px;text-align:center}
+footer p{max-width:820px;margin:0 auto;font-size:12px;color:var(--bronze);letter-spacing:.04em}
+.obrigado{display:none;max-width:600px;margin:0 auto;padding:70px 24px 90px;text-align:center}
+.obrigado.ver{display:block}
+.selo{width:62px;height:62px;border-radius:50%;background:var(--borgonha);color:var(--creme);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px;font-family:'Instrument Serif',serif}
+.obrigado h2{font-family:'Instrument Serif',Georgia,serif;font-size:34px;font-weight:400;color:var(--borgonha);margin-bottom:14px}
+.obrigado p{color:var(--texto-sec);font-size:15.5px;margin-bottom:10px}
+@media (max-width:640px){
+.topo{padding:26px 20px 24px}
+.topo h1{font-size:29px}
+.marca-nome{font-size:20px}
+main{padding:26px 20px 60px}
+.dupla,.tripla{grid-template-columns:1fr;gap:0}
+.dupla .campo,.tripla .campo{margin-bottom:20px}
+button{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="topo">
+<div class="topo-in">
+<div class="marca"><span class="marca-orb">&amp;</span><span class="marca-nome">Emana<em>&amp;Co</em></span></div>
+<div class="kicker">Recrutamento e Seleção</div>
+<h1>Briefing de abertura de vaga</h1>
+<p>Quanto mais preciso o briefing, mais assertiva a shortlist. Leva cerca de 10 minutos — os campos marcados com <strong style="color:var(--bronze-cl)">*</strong> são essenciais para iniciarmos a busca.</p>
+</div>
+</div>
+<div class="barra" id="barra">
+<div class="barra-in">
+<div class="trilho"><div class="preenchido" id="preenchido"></div></div>
+<span><b id="pct">0%</b> preenchido</span>
+</div>
+</div>
+<main id="areaForm">
+<div class="aviso">
+<b>Antes de começar:</b> se alguma informação ainda não estiver definida, escreva “a definir” — tratamos isso na conversa de alinhamento. O prazo de 15 dias para a shortlist começa a contar a partir da aprovação deste briefing.
+</div>
+<form id="form" action="https://formsubmit.co/ana.piccardo@emanagroup.com.br" method="POST">
+<input type="hidden" name="_subject" value="Novo briefing de vaga — Emana&Co">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="_next" value="">
+<input type="text" name="_honey" style="display:none">
+<section>
+<div class="sec-cab"><span class="sec-num">01</span><h2>Empresa e solicitante</h2></div>
+<div class="dupla">
+<div class="campo">
+<label for="a1">Empresa <span class="req">*</span></label>
+<input type="text" id="a1" name="Empresa" required>
+</div>
+<div class="campo">
+<label for="a2">Site ou LinkedIn da empresa</label>
+<input type="text" id="a2" name="Site ou LinkedIn">
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="a3">Nome de quem está preenchendo <span class="req">*</span></label>
+<input type="text" id="a3" name="Solicitante" required>
+</div>
+<div class="campo">
+<label for="a4">Cargo</label>
+<input type="text" id="a4" name="Cargo do solicitante">
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="a5">E-mail <span class="req">*</span></label>
+<input type="email" id="a5" name="E-mail" required>
+</div>
+<div class="campo">
+<label for="a6">Telefone / WhatsApp <span class="req">*</span></label>
+<input type="tel" id="a6" name="Telefone" required>
+</div>
+</div>
+<div class="campo">
+<label for="a7">Quem decide a contratação e quem participa das entrevistas?</label>
+<div class="dica">Nome e cargo de cada pessoa envolvida na decisão.</div>
+<textarea id="a7" name="Decisores e entrevistadores"></textarea>
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">02</span><h2>A vaga</h2></div>
+<div class="dupla">
+<div class="campo">
+<label for="b1">Cargo / título da posição <span class="req">*</span></label>
+<input type="text" id="b1" name="Cargo da vaga" required>
+</div>
+<div class="campo">
+<label for="b2">Quantidade de vagas <span class="req">*</span></label>
+<input type="number" id="b2" name="Quantidade de vagas" min="1" value="1" required>
+</div>
+</div>
+<div class="campo">
+<label>Nível da posição <span class="req">*</span></label>
+<div class="dica">Define também o prazo de garantia de reposição: operacional 30 dias · administrativo/técnico 60 dias · gestão 90 dias.</div>
+<div class="opcoes">
+<label><input type="radio" name="Nível" value="Operacional" required> Operacional</label>
+<label><input type="radio" name="Nível" value="Administrativo / técnico"> Administrativo / técnico</label>
+<label><input type="radio" name="Nível" value="Especialista"> Especialista</label>
+<label><input type="radio" name="Nível" value="Supervisão / coordenação"> Supervisão / coordenação</label>
+<label><input type="radio" name="Nível" value="Gerência / diretoria"> Gerência / diretoria</label>
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="b3">Área / departamento</label>
+<input type="text" id="b3" name="Área">
+</div>
+<div class="campo">
+<label for="b4">A quem essa pessoa se reporta?</label>
+<input type="text" id="b4" name="Reporta-se a">
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label>Motivo da abertura</label>
+<div class="opcoes">
+<label><input type="radio" name="Motivo da abertura" value="Substituição"> Substituição</label>
+<label><input type="radio" name="Motivo da abertura" value="Aumento de quadro"> Aumento de quadro</label>
+<label><input type="radio" name="Motivo da abertura" value="Nova posição"> Nova posição</label>
+</div>
+</div>
+<div class="campo">
+<label for="b5">Terá equipe sob liderança? Quantas pessoas?</label>
+<input type="text" id="b5" name="Equipe sob liderança">
+</div>
+</div>
+<div class="campo">
+<label for="b6">Por que essa posição existe? <span class="req">*</span></label>
+<div class="dica">Em 2 ou 3 linhas: qual problema essa pessoa resolve e o que muda na empresa quando ela estiver operando bem.</div>
+<textarea id="b6" name="Missão da posição" required></textarea>
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">03</span><h2>Condições de contratação</h2></div>
+<div class="campo">
+<label>Modelo de contratação <span class="req">*</span></label>
+<div class="opcoes">
+<label><input type="radio" name="Modelo de contratação" value="CLT" required> CLT</label>
+<label><input type="radio" name="Modelo de contratação" value="PJ"> PJ</label>
+<label><input type="radio" name="Modelo de contratação" value="Estágio"> Estágio</label>
+<label><input type="radio" name="Modelo de contratação" value="Temporário"> Temporário</label>
+<label><input type="radio" name="Modelo de contratação" value="A definir"> A definir</label>
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="c1">Faixa salarial fixa mensal <span class="req">*</span></label>
+<div class="dica">Ex.: R$ 4.000 a R$ 5.500. É a base do honorário (1,5×) e o principal filtro de atração.</div>
+<input type="text" id="c1" name="Faixa salarial" required>
+</div>
+<div class="campo">
+<label for="c2">Remuneração variável</label>
+<div class="dica">Comissão, bônus, PLR — como funciona e quanto representa.</div>
+<input type="text" id="c2" name="Remuneração variável">
+</div>
+</div>
+<div class="campo">
+<label for="c3">Benefícios <span class="req">*</span></label>
+<div class="dica">VT, VR/VA, plano de saúde e odontológico, seguro de vida, day off, auxílio home office, etc.</div>
+<textarea id="c3" name="Benefícios" required></textarea>
+</div>
+<div class="dupla">
+<div class="campo">
+<label>Modelo de trabalho <span class="req">*</span></label>
+<div class="opcoes">
+<label><input type="radio" name="Modelo de trabalho" value="Presencial" required> Presencial</label>
+<label><input type="radio" name="Modelo de trabalho" value="Híbrido"> Híbrido</label>
+<label><input type="radio" name="Modelo de trabalho" value="Remoto"> Remoto</label>
+</div>
+</div>
+<div class="campo">
+<label for="c4">Cidade / bairro de atuação <span class="req">*</span></label>
+<input type="text" id="c4" name="Localidade" required>
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="c5">Jornada e horário</label>
+<div class="dica">Ex.: 44h semanais, seg a sex, 9h às 18h. Há escala, plantão ou viagens?</div>
+<input type="text" id="c5" name="Jornada e horário">
+</div>
+<div class="campo">
+<label for="c6">Data desejada de início</label>
+<input type="text" id="c6" name="Data desejada de início" placeholder="Ex.: 15/09/2026 ou o quanto antes">
+</div>
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">04</span><h2>Perfil técnico</h2></div>
+<div class="campo">
+<label for="d1">Principais responsabilidades <span class="req">*</span></label>
+<div class="dica">Liste as 5 a 7 entregas centrais do dia a dia. Se já tiver uma descrição de cargo, cole aqui.</div>
+<textarea id="d1" name="Responsabilidades" required style="min-height:130px"></textarea>
+</div>
+<div class="campo">
+<label for="d2">Requisitos obrigatórios <span class="req">*</span></label>
+<div class="dica">O que, se faltar, elimina o candidato — experiência, formação, certificação, sistema, idioma.</div>
+<textarea id="d2" name="Requisitos obrigatórios" required></textarea>
+</div>
+<div class="campo">
+<label for="d3">Requisitos desejáveis</label>
+<div class="dica">O que é diferencial, mas não elimina quem não tiver.</div>
+<textarea id="d3" name="Requisitos desejáveis"></textarea>
+</div>
+<div class="tripla">
+<div class="campo">
+<label for="d4">Tempo mínimo de experiência</label>
+<input type="text" id="d4" name="Experiência mínima">
+</div>
+<div class="campo">
+<label for="d5">Formação exigida</label>
+<input type="text" id="d5" name="Formação">
+</div>
+<div class="campo">
+<label for="d6">Idiomas</label>
+<input type="text" id="d6" name="Idiomas">
+</div>
+</div>
+<div class="campo">
+<label for="d7">Sistemas e ferramentas do dia a dia</label>
+<input type="text" id="d7" name="Sistemas e ferramentas" placeholder="Ex.: Excel avançado, ERP Totvs, CRM, Canva, Meta Ads">
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">05</span><h2>Perfil comportamental e cultura</h2></div>
+<div class="campo">
+<label for="e1">Competências comportamentais que mais importam <span class="req">*</span></label>
+<div class="dica">Escolha até 5 e diga por que cada uma importa nesse contexto. Ex.: autonomia, porque o gestor viaja muito.</div>
+<textarea id="e1" name="Competências comportamentais" required></textarea>
+</div>
+<div class="campo">
+<label for="e2">Como é o estilo de liderança do gestor direto?</label>
+<div class="dica">Mais próximo ou mais autônomo, mais estruturado ou mais informal — isso define o encaixe.</div>
+<textarea id="e2" name="Estilo de liderança do gestor"></textarea>
+</div>
+<div class="campo">
+<label for="e3">Que perfil já não deu certo nessa posição ou nessa empresa? <span class="req">*</span></label>
+<div class="dica">Pergunta desconfortável, mas é a que mais reduz erro de contratação. Seja honesta.</div>
+<textarea id="e3" name="Perfil que não deu certo" required></textarea>
+</div>
+<div class="campo">
+<label for="e4">O que essa pessoa precisa entregar nos primeiros 90 dias?</label>
+<textarea id="e4" name="Primeiros 90 dias"></textarea>
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">06</span><h2>Atração e mercado</h2></div>
+<div class="campo">
+<label for="f1">Por que um bom profissional escolheria essa vaga? <span class="req">*</span></label>
+<div class="dica">O argumento que usamos no primeiro contato: desafio, crescimento, cultura, produto, flexibilidade.</div>
+<textarea id="f1" name="Argumento de atração" required></textarea>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="f2">Empresas de onde esse profissional pode vir</label>
+<div class="dica">Concorrentes ou empresas com contexto parecido — ajuda no mapeamento.</div>
+<textarea id="f2" name="Empresas de referência"></textarea>
+</div>
+<div class="campo">
+<label for="f3">Empresas que não podemos abordar</label>
+<div class="dica">Clientes, parceiros ou qualquer restrição de hunting.</div>
+<textarea id="f3" name="Empresas off-limits"></textarea>
+</div>
+</div>
+</section>
+<section>
+<div class="sec-cab"><span class="sec-num">07</span><h2>Processo seletivo</h2></div>
+<div class="campo">
+<label>Etapas conduzidas pela empresa após a shortlist</label>
+<div class="opcoes">
+<label><input type="checkbox" name="Etapas da empresa" value="Entrevista com o gestor"> Entrevista com o gestor</label>
+<label><input type="checkbox" name="Etapas da empresa" value="Entrevista com a diretoria"> Entrevista com a diretoria</label>
+<label><input type="checkbox" name="Etapas da empresa" value="Teste técnico / case"> Teste técnico ou case</label>
+<label><input type="checkbox" name="Etapas da empresa" value="Dinâmica"> Dinâmica</label>
+<label><input type="checkbox" name="Etapas da empresa" value="Apenas decisão sobre a shortlist"> Apenas decisão sobre a shortlist</label>
+</div>
+</div>
+<div class="dupla">
+<div class="campo">
+<label for="g1">Disponibilidade de agenda para entrevistas</label>
+<div class="dica">Dias e horários em que a empresa consegue entrevistar.</div>
+<input type="text" id="g1" name="Disponibilidade de agenda">
+</div>
+<div class="campo">
+<label>Nível de urgência</label>
+<div class="opcoes">
+<label><input type="radio" name="Urgência" value="Crítica"> Crítica</label>
+<label><input type="radio" name="Urgência" value="Alta"> Alta</label>
+<label><input type="radio" name="Urgência" value="Normal"> Normal</label>
+</div>
+</div>
+</div>
+<div class="campo">
+<label for="g2">Observações e informações adicionais</label>
+<textarea id="g2" name="Observações"></textarea>
+</div>
+<div class="lgpd">
+<label>
+<input type="checkbox" name="Confirmações" value="Confirmou veracidade e autorizou tratamento de dados" required>
+<span>Confirmo que as informações prestadas são verdadeiras e autorizo a Emana&amp;Co a utilizá-las na condução do processo seletivo, nos termos da Lei nº 13.709/2018 (LGPD) e do contrato firmado entre as partes.</span>
+</label>
+</div>
+</section>
+<div class="rodape-form">
+<div class="erro-msg" id="erroMsg">Alguns campos obrigatórios ainda estão em branco — eles estão destacados acima.</div>
+<button type="submit">Enviar briefing</button>
+<div class="nota-envio">Ao enviar, o briefing vai direto para a equipe da Emana&amp;Co. Retornamos com o alinhamento em até 1 dia útil.</div>
+</div>
+</form>
+</main>
+<div class="obrigado" id="obrigado">
+<div class="selo">&amp;</div>
+<h2>Briefing recebido</h2>
+<p>Obrigada — as informações chegaram para a equipe da Emana&amp;Co.</p>
+<p>Vamos revisar o material e retornar em até 1 dia útil com o alinhamento final antes de iniciar a busca.</p>
+</div>
+<footer><p>EMANA&amp;CO · CONSULTORIA E DESENVOLVIMENTO HUMANO</p></footer>
+<script>
+(function(){
+var form=document.getElementById('form');
+var next=document.getElementById('_next');
+var base=location.href.split('?')[0].split('#')[0];
+next.value=base+'?enviado=1';
+if(location.search.indexOf('enviado=1')>-1){
+document.getElementById('areaForm').style.display='none';
+document.getElementById('barra').style.display='none';
+document.getElementById('obrigado').classList.add('ver');
+window.scrollTo(0,0);
+return;
+}
+var obrig=form.querySelectorAll('[required]');
+var trilho=document.getElementById('preenchido');
+var pct=document.getElementById('pct');
+function grupos(){
+var vistos={},lista=[];
+obrig.forEach(function(el){
+if(el.type==='radio'||el.type==='checkbox'){
+if(vistos[el.name])return;
+vistos[el.name]=1;
+lista.push({nome:el.name,tipo:'grupo'});
+}else lista.push({el:el,tipo:'campo'});
+});
+return lista;
+}
+var itens=grupos();
+function preenchido(it){
+if(it.tipo==='grupo'){
+var m=form.querySelectorAll('[name="'+it.nome+'"]');
+for(var i=0;i<m.length;i++) if(m[i].checked) return true;
+return false;
+}
+return it.el.value.trim()!=='';
+}
+function atualiza(){
+var n=0;
+itens.forEach(function(it){ if(preenchido(it)) n++; });
+var p=Math.round(n/itens.length*100);
+trilho.style.width=p+'%';
+pct.textContent=p+'%';
+}
+form.addEventListener('input',atualiza);
+form.addEventListener('change',atualiza);
+atualiza();
+form.addEventListener('submit',function(e){
+var falhou=null;
+itens.forEach(function(it){
+var alvo=it.tipo==='grupo'?form.querySelector('[name="'+it.nome+'"]'):it.el;
+var ok=preenchido(it);
+if(it.tipo==='campo') it.el.classList.toggle('invalido',!ok);
+if(!ok&&!falhou) falhou=alvo;
+});
+if(falhou){
+e.preventDefault();
+document.getElementById('erroMsg').classList.add('ver');
+falhou.scrollIntoView({block:'center'});
+if(falhou.focus) falhou.focus();
+}
+});
+})();
+</script>
+</body>
+</html>
